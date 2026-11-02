@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-11-02
+
+### Changed
+- Redesign AboutPage using KAboutPage and FormCard.
+
+### Fixed
+- Underlying platform, kde framework version and qt version are now displayed correctly.
+
 ## [0.2.8] - 2026-10-28
 
 ### Changed
@@ -80,8 +88,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial public release of Amharic-bible for KDE and Flathub.
 
-[Unreleased]: https://github.com/wesenseged/Amharic-bible/compare/0.2.7...HEAD
-[0.1.7]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.2.7
+[Unreleased]: https://github.com/wesenseged/Amharic-bible/compare/0.3.8...HEAD
+[0.3.8]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.3.8
+[0.2.8]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.2.8
+[0.2.7]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.2.7
 [0.1.7]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.1.7
 [0.0.7]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.0.7
 [0.0.6]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.0.6

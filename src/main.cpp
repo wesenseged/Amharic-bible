@@ -11,6 +11,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QtQml>
+#include <qhashfunctions.h>
 
 int main(int argc, char *argv[]) {
   KIconTheme::initTheme();
@@ -31,10 +32,20 @@ int main(int argc, char *argv[]) {
   }
 
   KAboutData aboutData(
-      QStringLiteral("io.github.wesenseged.Amharic-bible"), // not "org.kde."
-      i18n("Amharic Bible"), QStringLiteral("1.0"),
+      QStringLiteral("io.github.wesenseged.Amharic-bible"),
+      i18n("Amharic Bible"), QStringLiteral("0.3.8"),
       i18n("Offline Amharic Bible Reader"), KAboutLicense::GPL_V3,
-      i18n("© 2026 Wesenseged Community"));
+      i18n("© 2026 Abenezer Wesenseged"), QString{},
+      QStringLiteral("https://github.com/wesenseged/Amharic-bible"));
+
+  aboutData.setProgramLogo(app.windowIcon());
+  aboutData.setUrl(KAboutData::Donation, QString{});
+  aboutData.addAuthor(i18n("Abenezer Wesenseged"), i18n("Development"),
+                      QStringLiteral("wseged@proton.me"));
+  aboutData.addCredit(i18n("WordProject"), QStringLiteral("Source Text"),
+                      QString{}, QStringLiteral("https://wordproject.org/"));
+  aboutData.setBugAddress(
+      QByteArrayLiteral("https://github.com/wesenseged/Amharic-bible/issues"));
 
   KAboutData::setApplicationData(aboutData);
 
