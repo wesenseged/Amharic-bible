@@ -33,7 +33,7 @@ int main(int argc, char *argv[]) {
 
   KAboutData aboutData(
       QStringLiteral("io.github.wesenseged.Amharic-bible"),
-      i18n("Amharic Bible"), QStringLiteral("0.3.8"),
+      i18n("Amharic Bible"), QStringLiteral("0.3.9"),
       i18n("Offline Amharic Bible Reader"), KAboutLicense::GPL_V3,
       i18n("© 2026 Abenezer Wesenseged"), QString{},
       QStringLiteral("https://github.com/wesenseged/Amharic-bible"));

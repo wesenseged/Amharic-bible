@@ -33,6 +33,8 @@ Item {
                 model: headerRoot.chapterCount
                 delegate: Controls.Button {
                     id: chapterBtn
+                    required property int index
+
                     text: index + 1
                     width: 40
                     height: 36

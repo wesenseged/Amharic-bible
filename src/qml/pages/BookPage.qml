@@ -36,15 +36,16 @@ Kirigami.ScrollablePage {
         xhr.open("GET", Qt.resolvedUrl(bookPage.dataFile));
         xhr.onreadystatechange = function () {
             if (xhr.readyState === XMLHttpRequest.DONE && (xhr.status === 0 || xhr.status === 200)) {
-                var json = JSON.parse(xhr.responseText);
+                let json = JSON.parse(xhr.responseText);
                 versesModel.clear();
-                var chapter = json.book[boo - 1];
-                for (var j = 0; j < chapter.verses.length; j++) {
-                    var v = chapter.verses[j];
+                let chapter = json.book[boo - 1];
+                for (let j = 0; j < chapter.verses.length; j++) {
+                    let v = chapter.verses[j];
 
                     versesModel.append({
                         number: v.verse,
-                        verse: v.text
+                        verse: v.text,
+                        color: ""
                     });
                 }
             }
@@ -102,6 +103,74 @@ Kirigami.ScrollablePage {
 
     Component.onCompleted: loadchapter(selectedChapter)
 
+    KQuickControlsAddons.Clipboard {
+        id: clipboard
+    }
+
+    Kirigami.OverlaySheet {
+        id: modalTopDrawer
+
+        property int currentIndex: -1
+        property string currentVerse: ""
+
+        title: "ምዕራፍ " + bookPage.selectedChapter
+
+        ColumnLayout {
+            spacing: Kirigami.Units.largeSpacing * 5
+            Layout.preferredWidth: Kirigami.Units.gridUnit * 25
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignHCenter
+                spacing: Kirigami.Units.largeSpacing * 5
+                ColorPicker {
+                    buttonColor: Kirigami.Theme.linkBackgroundColor.toString()
+                }
+                ColorPicker {
+                    buttonColor: Kirigami.Theme.positiveBackgroundColor.toString()
+                }
+                ColorPicker {
+                    buttonColor: Kirigami.Theme.negativeBackgroundColor.toString()
+                }
+                ColorPicker {
+                    buttonColor: Kirigami.Theme.visitedLinkBackgroundColor.toString()
+                }
+                ColorPicker {
+                    buttonColor: Kirigami.Theme.neutralBackgroundColor.toString()
+                }
+            }
+
+            RowLayout {
+                Controls.Button {
+                    icon.name: "edit-copy"
+                    text: "copy"
+                    font.pointSize: 14
+                    onClicked: {
+                        clipboard.content = modalTopDrawer.currentVerse;
+                        showPassiveNotification("Copied current verse!", 3000);
+                    }
+                }
+            }
+        }
+    }
+
+    component ColorPicker: Controls.Button {
+        id: circleColor
+        property string buttonColor
+
+        width: 50
+        height: 50
+        background: Rectangle {
+            color: circleColor.buttonColor
+            border.width: 3
+            border.color: Kirigami.Theme.alternateBackgroundColor
+            radius: 25
+        }
+        onClicked: {
+            bookPage.versesModel.setProperty(modalTopDrawer.currentIndex, "color", circleColor.buttonColor);
+        }
+    }
+
     ColumnLayout {
         id: contentLayout
         spacing: 20
@@ -131,7 +200,8 @@ Kirigami.ScrollablePage {
                 text: number + "  " + verse
                 Layout.fillWidth: true
                 background: Rectangle {
-                    color: Kirigami.Theme.backgroundColor
+                    id: verseBackground
+                    color: model.color || Kirigami.Theme.backgroundColor
                     radius: 4
                 }
 
@@ -142,18 +212,14 @@ Kirigami.ScrollablePage {
                     font.pointSize: settings.fontSize
                     horizontalAlignment: settings.alignment
                     wrapMode: Text.WordWrap
-                    color: Kirigami.Theme.negativeTextColor
-
                     leftPadding: 20
                     verticalAlignment: Text.AlignVCenter
                 }
 
-                KQuickControlsAddons.Clipboard {
-                    id: clipboard
-                }
                 onClicked: {
-                    clipboard.content = customButton.text;
-                    showPassiveNotification("Copied current verse!", 3000);
+                    modalTopDrawer.currentIndex = index;
+                    modalTopDrawer.currentVerse = verse;
+                    modalTopDrawer.open();
                 }
             }
         }
