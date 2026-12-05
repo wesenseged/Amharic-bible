@@ -10,6 +10,7 @@ import org.kde.kirigami as Kirigami
 Kirigami.ScrollablePage {
     id: welcomePage
 
+    property bool mobileLayout: Kirigami.Settings.isMobile || width < 600
     property ListModel oldTestamentModels: ListModel {}
     property ListModel newTestamentModels: ListModel {}
 
@@ -39,7 +40,8 @@ Kirigami.ScrollablePage {
     }
 
     ColumnLayout {
-        width: parent.width
+        anchors.fill: parent
+        // width: parent.width
         spacing: 15
 
         Kirigami.Heading {
@@ -55,10 +57,14 @@ Kirigami.ScrollablePage {
             Layout.preferredHeight: 20
         }
 
-        RowLayout {
+        GridLayout {
             id: rowLayout
             Layout.alignment: Qt.AlignHCenter
-            spacing: 40
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            columns: welcomePage.mobileLayout ? 1 : 2
+            columnSpacing: welcomePage.mobileLayout ? 0 : 40
+            rowSpacing: welcomePage.mobileLayout ? 40 : 0
 
             // 📖 Old Testament
             Testimonial {

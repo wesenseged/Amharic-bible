@@ -17,6 +17,7 @@ ecm_target_qml_sources(amharic-bible
       qml/pages/BookPage.qml
       qml/pages/AboutPage.qml
       qml/header/DefaultHeader.qml
+      qml/header/MobileHeader.qml
       qml/components/Testimonial.qml
 )
 

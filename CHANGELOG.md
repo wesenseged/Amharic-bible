@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A mobile view support
+
 ## [0.3.9] - 2026-12-02
 
 ### Added
@@ -93,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial public release of Amharic-bible for KDE and Flathub.
 
-[Unreleased]: https://github.com/wesenseged/Amharic-bible/compare/0.3.8...HEAD
+[Unreleased]: https://github.com/wesenseged/Amharic-bible/compare/0.3.9...HEAD
+[0.3.9]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.3.9
 [0.3.8]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.3.8
 [0.2.8]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.2.8
 [0.2.7]: https://github.com/wesenseged/Amharic-bible/releases/tag/0.2.7

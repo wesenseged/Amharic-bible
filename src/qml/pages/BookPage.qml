@@ -12,6 +12,8 @@ import org.kde.kquickcontrolsaddons as KQuickControlsAddons
 
 Kirigami.ScrollablePage {
     id: bookPage
+
+    property bool mobileLayout: Kirigami.Settings.isMobile || width < 600
     property int minFontSize: 10
     property int maxFontSize: 30
     property string bookName: ""
@@ -158,13 +160,13 @@ Kirigami.ScrollablePage {
         id: circleColor
         property string buttonColor
 
-        width: 50
-        height: 50
+        width: bookPage.mobileLayout ? 40 : 50
+        height: bookPage.mobileLayout ? 40 : 50
         background: Rectangle {
             color: circleColor.buttonColor
             border.width: 3
             border.color: Kirigami.Theme.alternateBackgroundColor
-            radius: 25
+            radius: bookPage.mobileLayout ? 20 : 25
         }
         onClicked: {
             bookPage.versesModel.setProperty(modalTopDrawer.currentIndex, "color", circleColor.buttonColor);
@@ -177,18 +179,41 @@ Kirigami.ScrollablePage {
         width: parent.width
         Kirigami.Heading {
             text: bookPage.bookName
-            font.pointSize: 40
+            font.pointSize: bookPage.mobileLayout ? 20 : 40
             font.bold: true
         }
 
-        DefaultHeader {
-            id: switcher
-            alignment: settings.alignment
-            chapterCount: bookPage.chapterCount
-            selectedChapter: bookPage.selectedChapter
-            onChapterRequested: chapterNumber => {
-                bookPage.selectedChapter = chapterNumber;
-                loadchapter(chapterNumber);
+        Loader {
+            Layout.fillWidth: true
+            sourceComponent: bookPage.mobileLayout ? mobileHeaderComponent : defaultHeaderComponent
+        }
+
+        Component {
+            id: mobileHeaderComponent
+            MobileHeader {
+                id: mobileHeader
+                alignment: settings.alignment
+                chapterCount: bookPage.chapterCount
+                selectedChapter: bookPage.selectedChapter
+                onChapterRequested: chapterNumber => {
+                    bookPage.selectedChapter = chapterNumber;
+                    loadchapter(chapterNumber);
+                }
+            }
+        }
+
+        Component {
+            id: defaultHeaderComponent
+            DefaultHeader {
+                id: switcher
+                Layout.fillWidth: true
+                alignment: settings.alignment
+                chapterCount: bookPage.chapterCount
+                selectedChapter: bookPage.selectedChapter
+                onChapterRequested: chapterNumber => {
+                    bookPage.selectedChapter = chapterNumber;
+                    loadchapter(chapterNumber);
+                }
             }
         }
 
