@@ -31,22 +31,26 @@ Item {
                 text: "ምዕራፍ"
                 font.pointSize: 16
             }
+
             Controls.ComboBox {
-                model: mobileRoot.chapterCount
-                currentIndex: 1
-                editable: true
-
-                onActivated: index => {
-                    mobileRoot.selectedChapter = currentValue;
-                    mobileRoot.chapterRequested(Number(currentValue));
+                id: comobox
+                model: Array.from({
+                    length: mobileRoot.chapterCount
+                }, (_, index) => index + 1)
+                currentIndex: mobileRoot.selectedChapter - 1
+                delegate: Controls.ItemDelegate {
+                    required property int index
+                    text: String(index + 1)
+                    width: comobox.width
+                    Layout.fillWidth: true
                 }
-
-                onAccepted: {
-                    mobileRoot.selectedChapter = currentValue;
-                    mobileRoot.chapterRequested(currentValue);
+                onActivated: index => {
+                    mobileRoot.selectedChapter = index + 1;
+                    mobileRoot.chapterRequested(index + 1);
                 }
             }
         }
+
         Kirigami.Heading {
             text: i18n("ምዕራፍ %1", mobileRoot.selectedChapter)
             font.pointSize: 16

@@ -14,10 +14,8 @@ Kirigami.ApplicationWindow {
     visible: true
     minimumWidth: 400
     minimumHeight: 500
-    height: 900
-    width: 400
-    // width: Screen.width
-    // height: Screen.height
+    width: Screen.width
+    height: Screen.height
 
     Settings {
         id: settings

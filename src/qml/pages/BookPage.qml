@@ -13,7 +13,7 @@ import org.kde.kquickcontrolsaddons as KQuickControlsAddons
 Kirigami.ScrollablePage {
     id: bookPage
 
-    property bool mobileLayout: Kirigami.Settings.isMobile || width < 600
+    property bool mobileLayout: Kirigami.Settings.isMobile || width < 620
     property int minFontSize: 10
     property int maxFontSize: 30
     property string bookName: ""
@@ -80,12 +80,14 @@ Kirigami.ScrollablePage {
             onTriggered: {
                 applicationWindow().savePage(bookPage.bookName, bookPage.dataFile, bookPage.chapterCount, bookPage.selectedChapter);
                 showPassiveNotification("Saved to bookmarks", 3000);
+                console.log(typeof selectedChapter);
             }
         },
         Kirigami.Action {
             separator: true
         },
         Kirigami.Action {
+            text: "zoom-in"
             icon.name: "zoom-in"
             shortcut: "Ctrl++"
             enabled: settings.fontSize < bookPage.maxFontSize
@@ -94,6 +96,7 @@ Kirigami.ScrollablePage {
             }
         },
         Kirigami.Action {
+            text: "zoom-out"
             icon.name: "zoom-out"
             shortcut: "Ctrl+-"
             enabled: settings.fontSize > bookPage.minFontSize

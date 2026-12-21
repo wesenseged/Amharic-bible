@@ -24,7 +24,7 @@ Item {
         spacing: 20
 
         GridLayout {
-            columns: applicationWindow().width > 1100 ? 23 : 17
+            columns: applicationWindow().width > 1100 ? 23 : applicationWindow().width < 800 ? 13 : 17
             columnSpacing: 4
             Layout.alignment: Qt.AlignHCenter
 
